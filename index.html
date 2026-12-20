@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=overlays-content">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1d5aa8">
+  <meta property="og:title" content="♥">
+  <title>♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital@1&family=Saira+Condensed:wght@400;600;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="kadraj">
+    <div id="sahne"><canvas id="gok"></canvas><canvas id="uc"></canvas></div>
+    <canvas id="ust"></canvas>
+    <div id="tane"></div>
+    <div id="vinyet"></div><div id="flas"></div>
+
+    <div id="hud">
+      <div class="sol"><small>HIZ</small><b id="hiz">000</b><i>KM/SA</i></div>
+      <div class="sag"><small>İRTİFA</small><b id="irtifa">0000</b><i>M</i></div>
+      <div class="alt"><span>GÖREV</span><u><s id="cubuk"></s></u></div>
+    </div>
+
+    <button id="ses" aria-label="Sesi aç veya kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="d" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+
+    <section id="acilis">
+      <form id="kilit" autocomplete="off" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="kol" d="M8 11V7.5a4 4 0 0 1 8 0V11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="5" y="11" width="14" height="10" rx="2.4" fill="currentColor"/><circle cx="12" cy="15.6" r="1.5" fill="#0c2c57"/></svg>
+        <label id="haneler"><input id="sifre" type="text" aria-label="Şifre" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
+      </form>
+      <button id="basla" class="kalp" aria-label="Başlat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6s-7.4-4.5-9.5-9.1C1 8.1 3 4.4 6.7 4.4c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.7 3.7 4.2 7.1-2.1 4.6-9.5 9.1-9.5 9.1z" fill="currentColor"/></svg></button>
+      <svg class="ipucu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </section>
+
+    <div id="sayim">
+      <div id="sHal"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="iz" cx="50" cy="50" r="44"/><circle class="yay" id="sYay" cx="50" cy="50" r="44"/></svg><b id="sNo"></b></div>
+    </div>
+
+    <button id="kalpDugme" class="kalp" aria-label="Aç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6s-7.4-4.5-9.5-9.1C1 8.1 3 4.4 6.7 4.4c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.7 3.7 4.2 7.1-2.1 4.6-9.5 9.1-9.5 9.1z" fill="currentColor"/></svg></button>
+    <div id="baslik"><h2 id="tUst"></h2><h1 id="tDev"></h1></div>
+    <!-- mektup: iki rulo arasında açılan 2 sayfa -->
+    <section id="mektup">
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="altin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8431f"/><stop offset="1" stop-color="#6b2410"/></linearGradient><linearGradient id="bronz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a884"/><stop offset=".5" stop-color="#8f6a4c"/><stop offset="1" stop-color="#543725"/></linearGradient><linearGradient id="bronzC" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="54"><stop offset="0" stop-color="#d2b18c"/><stop offset=".5" stop-color="#94704f"/><stop offset="1" stop-color="#5d3e2a"/></linearGradient></defs></svg>
+      <div id="yaprak"><div id="kagit"><i class="kenar sol"></i><i class="kenar sag"></i></div>
+        <div class="sayfa"><p></p></div>
+        <div class="sayfa"><p></p></div>
+      </div>
+      <div class="rulo" id="ruloUst"><i></i><span class="ucu sol"><b></b></span><span class="ucu sag"><b></b></span></div>
+      <div class="rulo" id="ruloAlt"><i></i><span class="ucu sol"><b></b></span><span class="ucu sag"><b></b></span><svg class="kanat" viewBox="0 0 150 62" aria-hidden="true"><defs><g id="kvr" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M75 38C82 46 93 47 99 40C105 33 99 24 91 26C85 28 86 35 91 35M98 41C106 46 114 42 120 36C127 30 136 32 141 38C137 36 132 37 130 40C127 45 119 48 112 46M78 22C82 11 94 8 98 15C101 21 94 26 90 22M104 34C108 26 116 24 121 28C117 28 114 31 112 35M77 46C80 53 87 54 90 50"/><path transform="matrix(-1 0 0 1 150 0)" d="M75 38C82 46 93 47 99 40C105 33 99 24 91 26C85 28 86 35 91 35M98 41C106 46 114 42 120 36C127 30 136 32 141 38C137 36 132 37 130 40C127 45 119 48 112 46M78 22C82 11 94 8 98 15C101 21 94 26 90 22M104 34C108 26 116 24 121 28C117 28 114 31 112 35M77 46C80 53 87 54 90 50"/></g></defs><use href="#kvr" stroke="#2c1a0f" stroke-width="8.5"/><path d="M75 4C82 12 86 18 85 27C92 33 88 46 75 58C62 46 58 33 65 27C64 18 68 12 75 4Z" fill="#2c1a0f" stroke="#2c1a0f" stroke-width="3"/><use href="#kvr" stroke="url(#bronzC)" stroke-width="5.6"/><path d="M75 7C81 14 83 20 82 28C88 34 85 44 75 54C65 44 62 34 68 28C67 20 69 14 75 7Z" fill="url(#bronz)"/><use href="#kvr" stroke="#ecd6b8" stroke-width="1.3" opacity=".75" transform="translate(-.4 -1.3)"/><path d="M75 12C78 18 79 23 75 29C71 23 72 18 75 12ZM75 33C81 33 82 40 75 47C68 40 69 33 75 33Z" fill="#3b2416" opacity=".8"/><path d="M73.5 14C72.5 18 72.5 22 74 25M71.5 36C71.5 39 73 42 75 44M68.5 30C66 34 67 39 70 43" fill="none" stroke="#f1dfc5" stroke-width="1.3" stroke-linecap="round" opacity=".8"/></svg></div>
+    </section>
+    <button id="ileri" class="kalp kucuk" aria-label="Sonraki sayfa"><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="carpi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <button id="tekrar" class="kalp kucuk" aria-label="Tekrar izle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19.5 3.5v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <div id="dondur"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="6" width="16" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 40a16 16 0 0 0 28 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M34 36l4 4-5 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p id="hata" hidden>Yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.</p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="ayarlar.js"></script>
+  <script src="ses-klip.js"></script>
+  <script src="heli.js"></script>
+  <script src="efekt.js"></script>
+  <script src="gok.js"></script>
+  <script src="sov.js"></script>
+</body>
+</html>
