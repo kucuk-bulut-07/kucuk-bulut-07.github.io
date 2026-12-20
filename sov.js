@@ -40,17 +40,17 @@ const ust = $("ust").getContext("2d");
 // yazıyı çerçeve genişliğinin belli bir oranına sığdır (pencereye göre değil)
 function sigdir(el, oran, maks) { el.style.fontSize = "100px"; const w = el.offsetWidth || 1; el.style.fontSize = Math.min(maks, 100 * W * oran / w) + "px"; }
 // Kalite basamakları: telefon kasarsa kendiliğinden bir alt basamağa iner (pr: çizim netliği, gok: gökyüzü çözünürlüğü, atla: gökyüzü kaç karede bir çizilir)
-const KAL = [{ pr: 2, gok: 1, atla: 1 }, { pr: 1.75, gok: .75, atla: 1 }, { pr: 1.4, gok: .6, atla: 1 }, { pr: 1.15, gok: .5, atla: 2 }, { pr: 1, gok: .4, atla: 2 }];
-let kalite = matchMedia("(pointer: coarse)").matches ? 1 : 0; // dokunmatik cihazlar bir basamak altından başlar
+const KAL = [{ pr: 2.6, gok: 1.45, gk: 900000, atla: 1 }, { pr: 1.9, gok: .9, atla: 1 }, { pr: 1.5, gok: .7, atla: 1 }, { pr: 1.25, gok: .55, atla: 2 }, { pr: 1.05, gok: .42, atla: 2 }];
+let kalite = 0; // herkes en yüksek kaliteyle başlar; yetişemeyen telefon kilit/kalp ekranındaki provada iner
 function boyutla() {
   const K = KAL[kalite];
   W = kadraj.clientWidth; H = kadraj.clientHeight; const o = Math.min(devicePixelRatio || 1, K.pr);
   kadraj.style.setProperty("--u", (W / 100) + "px");
   kadraj.classList.toggle("hafif", kalite >= 2);
   cizici.setPixelRatio(o); cizici.setSize(W, H, false); kamera.aspect = W / H; kamera.updateProjectionMatrix();
-  const sk = Math.min(K.gok, Math.sqrt(520000 / (W * H)));
+  const sk = Math.min(K.gok, Math.sqrt((K.gk || 520000) / (W * H)));
   $("gok").width = Math.round(W * sk); $("gok").height = Math.round(H * sk);
-  const o2 = Math.min(o, 1.25); // üst katman (ışık, çizgiler) yumuşak olduğu için düşük çözünürlük yeter
+  const o2 = Math.min(o, kalite ? 1.25 : 1.75); // üst katman (ışık, çizgiler) yumuşak olduğu için düşük çözünürlük yeter
   $("ust").width = W * o2; $("ust").height = H * o2; ust.setTransform(o2, 0, 0, o2, 0, 0);
   ates.mat.uniforms.uOlcek.value = H * o / (2 * Math.tan(kamera.fov * Math.PI / 360));
   sigdir($("tDev"), .84, 170);
@@ -168,12 +168,16 @@ function gec(y) { ad = y; t = 0; olay = { bas: heli.grup.position.clone(), q: he
 const ilkKare = () => { const i = !olay.ilk; olay.ilk = 1; return i; };
 
 const SAHNE = {
-  bekle0: { gir() { heli.grup.visible = false; }, kare: () => ({ bulut: .35, km: 0, m: 0 }) },
+  // açılış: helikopter ekranda görünmeden tam boy çizilir; telefon en yüksek kaliteyi kaldırıyor mu burada anlaşılır
+  bekle0: {
+    gir() { heli.grup.visible = true; $("uc").style.opacity = 0; },
+    kare() { koy(yer(0, -.08, yakin() + 1), durus(0, .6 + Math.sin(t) * .3, 0)); return { bulut: .35, km: 0, m: 0 }; }
+  },
 
   // 3-2-1: temiz, tek tempoda; motor yavaşça uyanır
   sayim: {
     sure: 3.1, sonra: "gelis",
-    gir() { heli.grup.visible = false; $("hud").classList.add("acik"); $("sayim").classList.add("acik"); },
+    gir() { heli.grup.visible = false; $("uc").style.opacity = ""; $("hud").classList.add("acik"); $("sayim").classList.add("acik"); },
     kare() {
       const i = Math.floor((t - .25) / .9);
       if (t >= .25 && i >= 0 && i < 3) bir("s" + i, true, () => {
@@ -346,15 +350,17 @@ function kare(dt) {
   ustCiz(dt, d.h || 0, d.ruzgar || 0, d.yatay || 0);
 }
 let onceki = null, durdu = false;
-// akıcılık bekçisi: kararı yavaş karelerin oranına göre verir; sabit 30 Hz'e kilitli ekranı (iPhone düşük güç modu) tanır ve boşuna en alta indirmez
-const olc = { n: 0, t: 0, y: 0, min: 1, bekle: 2500 };
+// akıcılık bekçisi: kararı yavaş karelerin oranına göre verir, kalite yalnız gerçekten yetişemeyince iner.
+// Ekran 30 Hz'e kilitliyse (iPhone düşük güç modu) kaliteyi düşürmek işe yaramaz: bir kez dener, fark etmezse en yüksek kaliteye geri döner.
+const olc = { n: 0, t: 0, y: 0, min: 1, bekle: 1500, eski: -1, kilit30: false };
 function kaliteIzle(ham, simdi) {
   if (document.hidden || ham > .25 || simdi < olc.bekle) { olc.n = olc.t = olc.y = 0; olc.min = 1; return; }
   olc.n++; olc.t += ham; olc.min = Math.min(olc.min, ham); if (ham > 1 / 40) olc.y++;
-  if (olc.n < 60) return;
-  const ort = olc.t / olc.n, yavas = olc.y / olc.n, kilitli30 = olc.min > .029 && ort < .036;
-  olc.n = olc.t = olc.y = 0; olc.min = 1;
-  if (ort > 1 / 44 && yavas > .3 && kalite < (kilitli30 ? 2 : KAL.length - 1)) { kalite++; olc.bekle = simdi + 1800; boyutla(); }
+  if (olc.n < (ad === "bekle0" ? 40 : 75)) return;
+  const ort = olc.t / olc.n, yavas = olc.y / olc.n, otuz = olc.min > .029 && ort < .036;
+  olc.n = olc.t = olc.y = 0; olc.min = 1; const ayarla = (k) => { kalite = k; olc.bekle = simdi + 900; boyutla(); };
+  if (otuz) { if (olc.kilit30) return; if (olc.eski < 0 && kalite < 2) { olc.eski = kalite; ayarla(2); } else { olc.kilit30 = true; if (olc.eski >= 0) ayarla(olc.eski); } return; }
+  if (ort > 1 / 44 && yavas > .3 && kalite < KAL.length - 1) ayarla(kalite + 1);
 }
 function dongu(simdi) {
   if (durdu) return;
